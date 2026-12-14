@@ -258,7 +258,7 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
       </div>
       <div class="bbody">
         <h3>Meta CRM Feedback v2: lead quality to Meta</h3>
-        <p>Watches each campaign's sales sheet, routes every lead by its status, and sends Qualified and Unqualified outcomes to Meta. This is the loop behind the 84% qualified rate on Pre-Recorded.</p>
+        <p>Watches each campaign's sales sheet, routes every lead by its status, and sends Qualified and Unqualified outcomes to Meta. This is the loop behind the 41% qualified rate on Pre-Recorded.</p>
         <div class="key"><span><s style="background:#0f9d58"></s>Google Sheets</span><span><s style="background:#6cc04a"></s>Router</span><span><s style="background:#8bc34a"></s>Flow control</span><span><s style="background:#a58bf0"></s>Tools</span><span><s style="background:#1877f2"></s>Meta Conversions API</span></div>
         <div class="chips"><span>Google Sheets watchers</span><span>Router + filters</span><span>Meta Conversions API</span><span>One branch per campaign</span></div>
       </div>
@@ -338,36 +338,21 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
 .mix i{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu);margin-top:8px}
 .legend s{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.toggle{display:inline-flex;gap:10px;align-items:flex-start;padding-top:10px;font-size:14px;cursor:pointer;min-height:44px}
-.toggle input{flex:none;margin:1px 0 0;width:20px;height:20px;accent-color:var(--teal)}
 .insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
 .ins{border:1px solid var(--ln);background:var(--chip);border-radius:20px;padding:22px}
 .ins b{display:block;font:700 clamp(26px,1.6vw + 18px,32px)/1.15 Fraunces,serif;letter-spacing:-.02em;color:var(--teal);white-space:normal}
 .ins p{color:var(--mu);font-size:15px;margin-top:6px}
-.tablebox{margin-top:20px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:8px 20px 14px;overflow-x:auto}
-.tablebox h3{margin:16px 0 8px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:left}
-th{font-weight:600;color:var(--mu);font-size:13px}
-.r{text-align:right}
-tr:last-child td{border-bottom:0}
-.win{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#c9f2ef;color:#06505a;margin-left:6px}
 @media(max-width:860px){.cards,.insight{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tbody{display:grid;gap:10px}.stack tr{display:grid;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--chip)}.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mu);font-weight:500;text-align:left}.stack td.adn{justify-content:flex-start;flex-wrap:wrap;gap:8px;font-weight:700;font-size:16px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--ln);text-align:left}.stack td.adn::before{content:none}.stack .win{margin-left:0}.tablebox{padding:8px 12px 14px}}
 </style>
 <section class="band" id="case"><div class="pane noon">
   <p class="tag">Case study · Kizen Education · Meta Ads · 4 Oct – 20 Nov 2026</p>
-  <h2 style="margin-top:10px">Optimising for the sales team's signal cut cost per qualified lead to less than half its target</h2>
-  <p class="lead">Two lead campaigns for ACCA courses: ₹43,759 spent, 618 leads at ₹70.81, and 111 leads confirmed Qualified by sales. The pre-recorded course, optimised for Qualified leads from day one, beat both its targets.</p>
+  <h2 style="margin-top:10px">Optimising for the sales team's signal made qualified leads 8.7× cheaper</h2>
+  <p class="lead">Two Meta lead campaigns for ACCA courses: ₹7,69,762 spent and 11,254 leads at a blended ₹68.40 CPL. Both came in under their CPL targets, but only the pre-recorded course, optimised for Qualified leads from day one, also beat its quality target: ₹176 per qualified lead against ₹400. The tuition campaign, optimised for any form fill, paid ₹1,539.</p>
   <div class="cards" id="cards"></div>
   <div class="insight">
-    <div class="ins"><b class="num">84% vs 27%</b><p>Share of decided leads that qualified: the campaign optimised for the Qualified signal vs the one optimised for any form fill.</p></div>
-    <div class="ins"><b class="num">₹57 · ₹6.72</b><p>Account CPM and CPC, with frequency at 3.2 across seven weeks, so the audience was not burnt out.</p></div>
-    <div class="ins"><b class="num">446 leads</b><p>From the two winning test ads at ₹71–74 each, right on the ₹70 target. Proven ads move into Control, never switched off.</p></div>
-  </div>
-  <div class="tablebox">
-    <h3>Ads in the two main campaigns</h3>
-    <table class="stack"><thead><tr><th>Ad</th><th>Campaign</th><th>Ad set</th><th class="r">Spend</th><th class="r">Leads</th><th class="r">CPL</th></tr></thead><tbody id="ads"></tbody></table>
+    <div class="ins"><b class="num">41% vs 4%</b><p>Share of leads that qualified: the campaign optimised for the Qualified signal vs the one optimised for any form fill. About 10× the lead quality.</p></div>
+    <div class="ins"><b class="num">₹176 vs ₹1,539</b><p>Cost per qualified lead, 8.7× cheaper, even though the cost per lead was almost the same (₹72 vs ₹65).</p></div>
+    <div class="ins"><b class="num">11,254 leads</b><p>At a blended ₹68.40 CPL. Each campaign beat its own CPL target: ₹65 vs ₹70, and ₹72 vs ₹100.</p></div>
   </div>
 </div></section>
 
@@ -455,31 +440,27 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const stats=[['₹3L/mo','Meta spend scaled at Kizen, Sept 2026'],['4,000+','leads in a month under ₹70 CPL'],['$15K+/mo','e-commerce ad spend managed'],['~35×','ROAS on a top e-com campaign'],['4+ yrs','on Meta and Google Ads']];
 $('stats').innerHTML=stats.map(([b,s])=>`<div class="stat"><b class="num">${b}</b><span>${s}</span></div>`).join('');
 
-const ads=[['Test 2 Ad2','ACCA Lead CBO','Test 2',17783,240,74.10,1],['test 1 Ad 1','ACCA Lead CBO','Test 1',14722,206,71.47,1],['Unicorn_1','ACCA Lead CBO','Control',6660,76,87.63,0],['ad_1','ACCA Pre-Recorded','Adset_1',2742,40,68.56,2],['ad_1','ACCA Pre-Recorded','Adset_2',957,11,87.00,0]];
-$('ads').innerHTML=ads.map(a=>`<tr><td class="adn">${a[0]}${a[6]==2?'<span class="win">Cheapest lead</span>':a[6]?'<span class="win">Winner</span>':''}</td><td data-l="Campaign">${a[1]}</td><td data-l="Ad set">${a[2]}</td><td class="r num" data-l="Spend">${inr(a[3])}</td><td class="r num" data-l="Leads">${a[4]}</td><td class="r num" data-l="CPL">₹${a[5].toFixed(2)}</td></tr>`).join('');
 
 const groups=[['Paid media',['Meta Ads','Google Ads','CBO & Flexible Ads','Creative strategy','Audience testing','Retargeting','Budget scaling']],['Tracking & analytics',['GA4','GTM','Meta Pixel','Conversion tracking','CRM feedback to Meta','CPL / CPQL reporting']],['Automation & CRM',['n8n','Make','Zapier','HubSpot','Lead routing','WhatsApp & email automation','LinkedIn outreach']],['Growth & technical',['GTM strategy','Lead generation','CRO','A/B testing','ChatGPT','Claude','Python','JavaScript','Shopify']]];
 $('stack').innerHTML=groups.map(([h,c])=>`<div><h3>${h}</h3><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 const camps=[
- {n:'ACCA Lead CBO',d:'Tuition · optimised for any form fill · since 4 Oct',spend:40062,leads:567,cpl:70.66,tcpl:70,q:90,u:243,p:165,nm:69,tcpq:300,proj:{q:153,cpq:261}},
- {n:'ACCA Pre-Recorded',d:'Online course · optimised for Qualified leads · since 26 Oct',spend:3697,leads:51,cpl:72.49,tcpl:100,q:21,u:4,p:17,nm:9,tcpq:400}
+ {n:'ACCA Lead CBO',d:'Tuition · optimised for any form fill · since 4 Oct',spend:400062,leads:6154,tcpl:70,cpq:1539,tcpq:300,
+  note:'Cheap leads that rarely qualify: cost per qualified lead is about 5× the ₹300 target.'},
+ {n:'ACCA Pre-Recorded',d:'Online course · optimised for Qualified leads · since 26 Oct',spend:369700,leads:5100,q:2100,tcpl:100,tcpq:400,
+  note:'On target for cost and quality.'}
 ];
-const mix=[['q','#0e8f9a','Qualified'],['u','#12305a','Unqualified'],['p','#e3cfa4','Pending'],['nm','#d5e3ea','Not marked']];
-let proj=false;
+const n0=n=>Math.round(n).toLocaleString('en-IN');
 const meter=(label,val,target,max)=>{const ok=val<=target*1.01;return `<div class="mrow"><span>${label}</span><div class="track"><i class="${ok?'ok':'over'}" style="width:${Math.min(100,val/max*100)}%"></i><u style="left:${target/max*100}%" title="Target"></u></div><span class="num">${inr(val)} <em>/ ${inr(target)} target</em></span></div>`;};
 function renderCards(){
   $('cards').innerHTML=camps.map(c=>{
-    const cpq=proj&&c.proj?c.proj.cpq:c.spend/c.q,q=proj&&c.proj?c.proj.q:c.q,dec=c.q/(c.q+c.u)*100;
-    const verdict=cpq<=c.tcpq?'On target for cost and quality.':`CPQL is above target on confirmed leads only; ${c.p+c.nm} leads are still waiting for a sales call.`;
+    const cpl=c.spend/c.leads,q=c.q??c.spend/c.cpq,cpq=c.cpq??c.spend/c.q,rate=q/c.leads*100,approx=c.q==null;
     return `<article class="card"><div class="top"><h3>${c.n}</h3><span>${c.d}</span></div>
-    <div class="kpis"><div><b class="num">${inr(c.spend)}</b><span>Spend</span></div><div><b class="num">${c.leads}</b><span>Leads</span></div><div><b class="num">${q}</b><span>Qualified${proj&&c.proj?' (projected)':''}</span></div></div>
-    <div class="meter">${meter('CPL',c.cpl,c.tcpl,Math.max(c.cpl,c.tcpl)*1.25)}${meter('CPQL',cpq,c.tcpq,Math.max(c.spend/c.q,c.tcpq)*1.15)}</div>
-    <div><div class="mix" role="img" aria-label="Lead status mix">${mix.map(([k,col])=>`<i style="width:${c[k]/c.leads*100}%;background:${col}"></i>`).join('')}</div>
-    <div class="legend">${mix.map(([k,col,l])=>`<span><s style="background:${col}"></s>${l} ${c[k]}</span>`).join('')}</div></div>
-    <p><b class="num">${dec.toFixed(0)}%</b> of decided leads qualified. ${verdict}</p>
-    ${c.proj?`<label class="toggle"><input type="checkbox" id="proj" ${proj?'checked':''}> Show projection if open leads qualify at the same 27%</label>`:''}</article>`;}).join('');
-  const t=$('proj');if(t)t.addEventListener('change',e=>{proj=e.target.checked;renderCards();});
+    <div class="kpis"><div><b class="num">${inr(c.spend)}</b><span>Spend</span></div><div><b class="num">${n0(c.leads)}</b><span>Leads</span></div><div><b class="num">${approx?'≈':''}${n0(q)}</b><span>Qualified</span></div></div>
+    <div class="meter">${meter('CPL',cpl,c.tcpl,Math.max(cpl,c.tcpl)*1.25)}${meter('CPQL',cpq,c.tcpq,Math.max(cpq,c.tcpq)*1.15)}</div>
+    <div><div class="mix" role="img" aria-label="Qualified share of leads"><i style="width:${rate}%;background:#0e8f9a"></i><i style="flex:1;background:#d5e3ea"></i></div>
+    <div class="legend"><span><s style="background:#0e8f9a"></s>Qualified ${approx?'≈':''}${n0(q)}</span><span><s style="background:#d5e3ea"></s>Other leads ${n0(c.leads-q)}</span></div></div>
+    <p><b class="num">${rate.toFixed(rate<10?1:0)}%</b> of leads qualified. ${c.note}</p></article>`;}).join('');
 }
 renderCards();
 
