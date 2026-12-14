@@ -323,7 +323,8 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
 .card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
 .card .top{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;align-items:baseline}
 .card .top span{font-size:14px;color:var(--mu)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.4rem,1fr));gap:12px 10px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 24px}
+.kpis>div{flex:1 0 auto}
 .kpis b{display:block;font:700 clamp(17px,3vw + 5px,26px)/1.15 Fraunces,serif;letter-spacing:-.02em}
 .kpis span{font-size:13px;color:var(--mu)}
 .meter{display:grid;gap:12px}
@@ -346,13 +347,13 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
 </style>
 <section class="band" id="case"><div class="pane noon">
   <p class="tag">Case study · Kizen Education · Meta Ads · 4 Oct – 20 Nov 2026</p>
-  <h2 style="margin-top:10px">Optimising for the sales team's signal made qualified leads 8.7× cheaper</h2>
-  <p class="lead">Two Meta lead campaigns for ACCA courses: ₹7,69,762 spent and 11,254 leads at a blended ₹68.40 CPL. Both came in under their CPL targets, but only the pre-recorded course, optimised for Qualified leads from day one, also beat its quality target: ₹176 per qualified lead against ₹400. The tuition campaign, optimised for any form fill, paid ₹1,539.</p>
+  <h2 style="margin-top:10px">Optimising for the sales team's signal made qualified leads 32% cheaper</h2>
+  <p class="lead">Two Meta lead campaigns for ACCA courses: ₹7,69,762 spent and 11,254 leads at a blended ₹68.40 CPL, with 3,639 leads qualified by sales at ₹212 each. Both campaigns beat their cost and quality targets. The pre-recorded course, optimised for Qualified leads from day one, qualified 41% of its leads at ₹176 each; the tuition campaign, optimised for any form fill, qualified 25% at ₹260.</p>
   <div class="cards" id="cards"></div>
   <div class="insight">
-    <div class="ins"><b class="num">41% vs 4%</b><p>Share of leads that qualified: the campaign optimised for the Qualified signal vs the one optimised for any form fill. About 10× the lead quality.</p></div>
-    <div class="ins"><b class="num">₹176 vs ₹1,539</b><p>Cost per qualified lead, 8.7× cheaper, even though the cost per lead was almost the same (₹72 vs ₹65).</p></div>
-    <div class="ins"><b class="num">11,254 leads</b><p>At a blended ₹68.40 CPL. Each campaign beat its own CPL target: ₹65 vs ₹70, and ₹72 vs ₹100.</p></div>
+    <div class="ins"><b class="num">41% vs 25%</b><p>Share of leads that qualified: the campaign optimised for the Qualified signal vs the one optimised for any form fill. 1.6× the lead quality.</p></div>
+    <div class="ins"><b class="num">₹176 vs ₹260</b><p>Cost per qualified lead, 32% cheaper, even though the cost per lead was similar (₹72 vs ₹65).</p></div>
+    <div class="ins"><b class="num">3,639 qualified</b><p>From 11,254 leads at a blended ₹212 per qualified lead. Both campaigns beat their CPL and CPQL targets.</p></div>
   </div>
 </div></section>
 
@@ -445,22 +446,22 @@ const groups=[['Paid media',['Meta Ads','Google Ads','CBO & Flexible Ads','Creat
 $('stack').innerHTML=groups.map(([h,c])=>`<div><h3>${h}</h3><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 const camps=[
- {n:'ACCA Lead CBO',d:'Tuition · optimised for any form fill · since 4 Oct',spend:400062,leads:6154,tcpl:70,cpq:1539,tcpq:300,
-  note:'Cheap leads that rarely qualify: cost per qualified lead is about 5× the ₹300 target.'},
+ {n:'ACCA Lead CBO',d:'Tuition · optimised for any form fill · since 4 Oct',spend:400062,leads:6154,q:1539,tcpl:70,tcpq:300,
+  note:'Under both targets, even while optimising for any form fill.'},
  {n:'ACCA Pre-Recorded',d:'Online course · optimised for Qualified leads · since 26 Oct',spend:369700,leads:5100,q:2100,tcpl:100,tcpq:400,
-  note:'On target for cost and quality.'}
-];
+  note:'Beat both targets by the widest margin: cost per qualified lead less than half the target.'}
+]
 const n0=n=>Math.round(n).toLocaleString('en-IN');
 const meter=(label,val,target,max)=>{const ok=val<=target*1.01;return `<div class="mrow"><span>${label}</span><div class="track"><i class="${ok?'ok':'over'}" style="width:${Math.min(100,val/max*100)}%"></i><u style="left:${target/max*100}%" title="Target"></u></div><span class="num">${inr(val)} <em>/ ${inr(target)} target</em></span></div>`;};
 function renderCards(){
   $('cards').innerHTML=camps.map(c=>{
-    const cpl=c.spend/c.leads,q=c.q??c.spend/c.cpq,cpq=c.cpq??c.spend/c.q,rate=q/c.leads*100,approx=c.q==null;
+    const cpl=c.spend/c.leads,q=c.q,cpq=c.spend/c.q,rate=q/c.leads*100,approx=false;
     return `<article class="card"><div class="top"><h3>${c.n}</h3><span>${c.d}</span></div>
     <div class="kpis"><div><b class="num">${inr(c.spend)}</b><span>Spend</span></div><div><b class="num">${n0(c.leads)}</b><span>Leads</span></div><div><b class="num">${approx?'≈':''}${n0(q)}</b><span>Qualified</span></div></div>
     <div class="meter">${meter('CPL',cpl,c.tcpl,Math.max(cpl,c.tcpl)*1.25)}${meter('CPQL',cpq,c.tcpq,Math.max(cpq,c.tcpq)*1.15)}</div>
     <div><div class="mix" role="img" aria-label="Qualified share of leads"><i style="width:${rate}%;background:#0e8f9a"></i><i style="flex:1;background:#d5e3ea"></i></div>
     <div class="legend"><span><s style="background:#0e8f9a"></s>Qualified ${approx?'≈':''}${n0(q)}</span><span><s style="background:#d5e3ea"></s>Other leads ${n0(c.leads-q)}</span></div></div>
-    <p><b class="num">${rate.toFixed(rate<10?1:0)}%</b> of leads qualified. ${c.note}</p></article>`;}).join('');
+    <p><b class="num">${rate.toFixed(0)}%</b> of leads qualified. ${c.note}</p></article>`;}).join('');
 }
 renderCards();
 
