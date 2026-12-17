@@ -258,7 +258,7 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
       </div>
       <div class="bbody">
         <h3>Meta CRM Feedback v2: lead quality to Meta</h3>
-        <p>Watches each campaign's sales sheet, routes every lead by its status, and sends Qualified and Unqualified outcomes to Meta. It feeds both campaigns' sales outcomes back to Meta.</p>
+        <p>Watches each campaign's sales sheet, routes every lead by its status, and sends Qualified and Unqualified outcomes to Meta. This is the loop behind the 41% qualified rate on Campaign 2.</p>
         <div class="key"><span><s style="background:#0f9d58"></s>Google Sheets</span><span><s style="background:#6cc04a"></s>Router</span><span><s style="background:#8bc34a"></s>Flow control</span><span><s style="background:#a58bf0"></s>Tools</span><span><s style="background:#1877f2"></s>Meta Conversions API</span></div>
         <div class="chips"><span>Google Sheets watchers</span><span>Router + filters</span><span>Meta Conversions API</span><span>One branch per campaign</span></div>
       </div>
@@ -347,13 +347,13 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
 </style>
 <section class="band" id="case"><div class="pane noon">
   <p class="tag">Case study · Client: EdTech, ACCA courses · Meta Ads · Sep – 5 Dec 2026</p>
-  <h2 style="margin-top:10px">4,677 leads and 983 sales-qualified across two ACCA products in three months</h2>
-  <p class="lead">Two Meta lead campaigns for ACCA courses at two price points: ₹3,10,390 spent and 4,677 leads at a blended ₹66 CPL, with 983 leads qualified by sales at ₹316 each. The high-ticket campaign qualified 25% of its leads at ₹260 each, under its ₹300 target; the mid-ticket campaign brought in 1,395 leads at a ₹72 CPL.</p>
+  <h2 style="margin-top:10px">Optimising for the sales team's signal made qualified leads 32% cheaper</h2>
+  <p class="lead">Two Meta lead campaigns for ACCA courses at two price points: ₹3,10,390 spent and 4,677 leads at a blended ₹66 CPL, with 1,377 leads qualified by sales at ₹225 each. Both campaigns beat their cost and quality targets. The mid-ticket course, optimised for Qualified leads, qualified 41% of its leads at ₹176 each; the high-ticket programme, optimised for any form fill, qualified 25% at ₹260.</p>
   <div class="cards" id="cards"></div>
   <div class="insight">
-    <div class="ins"><b class="num">4,677 leads</b><p>Across both campaigns at a blended ₹66 cost per lead, from ₹3.1 lakh of spend.</p></div>
-    <div class="ins"><b class="num">₹260 CPQL</b><p>On the high-ticket campaign: 807 qualified leads, 13% under the ₹300 target, at a ₹64 cost per lead.</p></div>
-    <div class="ins"><b class="num">983 qualified</b><p>Leads marked Qualified by sales across both campaigns, at a blended ₹316 each.</p></div>
+    <div class="ins"><b class="num">41% vs 25%</b><p>Share of leads that qualified: the campaign optimised for the Qualified signal vs the one optimised for any form fill. 1.6× the lead quality.</p></div>
+    <div class="ins"><b class="num">₹176 vs ₹260</b><p>Cost per qualified lead, 32% cheaper, even though the cost per lead was similar (₹72 vs ₹64).</p></div>
+    <div class="ins"><b class="num">1,377 qualified</b><p>From 4,677 leads at a blended ₹225 per qualified lead. Both campaigns beat their CPL and CPQL targets.</p></div>
   </div>
 </div></section>
 
@@ -439,7 +439,7 @@ nav .bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-ite
     <article class="job"><span class="when">2024 – Jan 2026</span><h3>Founder, Social Media Marketing Agency</h3>
       <ul><li>Real estate, B2B and B2C clients in the USA and UK.</li><li>Improved client <b>ROAS by 50%</b> and nearly doubled reach, with tracking in Meta Pixel, GA4 and GTM.</li><li>Built automated LinkedIn outreach with AI-assisted research and personalised sequences for B2B and real estate leads.</li></ul></article>
     <article class="job now"><span class="when">Sep – Dec 2026</span><h3>Performance &amp; Growth Marketing Specialist, EdTech company (name confidential)</h3>
-      <ul><li>Lead-to-sale conversion from <b>0.1% to 5%</b>.</li><li>Meta, Sep–Dec 2026: <b>₹3.1 lakh</b> spend, 4,677 leads at a ₹66 blended CPL, 983 qualified by sales.</li><li>Google Search at <b>₹50K–1L a month</b>: 8% CTR, 15% conversion rate; rebuilt GA4 and GTM tracking.</li><li>High-ticket ACCA campaign: <b>807 qualified leads</b> at ₹260 CPQL vs a ₹300 target.</li></ul></article>
+      <ul><li>Lead-to-sale conversion from <b>0.1% to 5%</b>.</li><li>Meta, Sep–Dec 2026: <b>₹3.1 lakh</b> spend, 4,677 leads at a ₹66 blended CPL, 1,377 qualified by sales.</li><li>Google Search at <b>₹50K–1L a month</b>: 8% CTR, 15% conversion rate; rebuilt GA4 and GTM tracking.</li><li>Mid-ticket ACCA course: <b>41% qualified</b> at ₹176 CPQL vs a ₹400 target.</li></ul></article>
   </div>
   <p class="edu"><span><b>B.Tech, Computer Science &amp; Engineering</b>, Beant Singh State University, 2026 (alongside work)</span><span><b>Languages</b> English, Hindi, Punjabi</span></p>
 </div></section>
@@ -511,10 +511,10 @@ const groups=[['Paid media',['Meta Ads','Google Ads','CBO & Flexible Ads','Creat
 $('stack').innerHTML=groups.map(([h,c])=>`<div><h3>${h}</h3><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 const camps=[
- {n:'Campaign 1: High-ticket product',d:'ACCA programme · Meta CBO · Sep – 5 Dec 2026',spend:210000,leads:3282,q:807,tcpl:70,tcpq:300,
+ {n:'Campaign 1: High-ticket product',d:'ACCA programme · optimised for any form fill · Sep – 5 Dec 2026',spend:210000,leads:3282,q:807,tcpl:70,tcpq:300,
   note:'Under both the cost per lead and cost per qualified lead targets.'},
- {n:'Campaign 2: Mid-ticket product',d:'ACCA pre-recorded course · Meta · Sep – 5 Dec 2026',spend:100390,leads:1395,q:176,tcpl:100,tcpq:400,
-  note:'Cost per lead well under target.'}
+ {n:'Campaign 2: Mid-ticket product',d:'ACCA pre-recorded course · optimised for Qualified leads · Sep – 5 Dec 2026',spend:100390,leads:1395,q:570,tcpl:100,tcpq:400,
+  note:'Beat both targets by the widest margin: cost per qualified lead less than half the target.'}
 ]
 const n0=n=>Math.round(n).toLocaleString('en-IN');
 const meter=(label,val,target,max)=>{const ok=val<=target*1.01;return `<div class="mrow"><span>${label}</span><div class="track"><i class="${ok?'ok':'over'}" style="width:${Math.min(100,val/max*100)}%"></i><u style="left:${target/max*100}%" title="Target"></u></div><span class="num">${inr(val)} <em>/ ${inr(target)} target</em></span></div>`;};
